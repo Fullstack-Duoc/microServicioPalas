@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
 
 import cl.duoc.mineria.palas.dto.PalaRequestDTO;
 import cl.duoc.mineria.palas.dto.PalaResponseDTO;
@@ -23,6 +24,9 @@ public class PalaService {
     // Inyección del mapper para convertir DTO ↔ Entity
     @Autowired
     private PalaMapper palaMapper;
+
+    @Autowired
+    private WebClient webClient;
 
     // 1. OBTENER TODAS LAS PALAS
     public List<PalaResponseDTO> getAllPalas() {
